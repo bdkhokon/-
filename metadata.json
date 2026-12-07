@@ -1,0 +1,6 @@
+{
+  "name": "আমার দোকান",
+  "description": "দোকান পরিচালনা, পণ্য তালিকা, বিক্রয়, বাকি খাতা ও হিসাবের সম্পূর্ণ অ্যান্ড্রয়েড অ্যাপ।",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

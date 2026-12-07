@@ -1,0 +1,132 @@
+{
+  "entities": {
+    "ShopProfile": {
+      "title": "ShopProfile",
+      "description": "Shop profile and preferences owned by the authenticated user.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "description": "Owner Firebase Auth UID." },
+        "shopName": { "type": "string", "description": "Display name of the shop." },
+        "planName": { "type": "string", "description": "Current plan label." },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Server timestamp when created." },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "Server timestamp when last updated." }
+      },
+      "required": ["userId", "shopName", "planName", "createdAt", "updatedAt"]
+    },
+    "Product": {
+      "title": "Product",
+      "description": "Inventory product item with buy/sell pricing, stock count, and barcode.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "description": "Owner Firebase Auth UID." },
+        "name": { "type": "string", "description": "Product name." },
+        "costPrice": { "type": "number", "description": "Purchase cost per unit." },
+        "sellPrice": { "type": "number", "description": "Selling price per unit." },
+        "stock": { "type": "integer", "description": "Current stock quantity." },
+        "barcode": { "type": "string", "description": "Code128 / EAN barcode string." },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Server timestamp when created." },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "Server timestamp when last updated." }
+      },
+      "required": ["userId", "name", "costPrice", "sellPrice", "stock", "barcode", "createdAt", "updatedAt"]
+    },
+    "Sale": {
+      "title": "Sale",
+      "description": "Completed POS sale transaction with line items and payment summary.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "description": "Owner Firebase Auth UID." },
+        "total": { "type": "number", "description": "Total bill amount." },
+        "paid": { "type": "number", "description": "Cash received amount." },
+        "itemCount": { "type": "integer", "description": "Total pieces sold." },
+        "profit": { "type": "number", "description": "Estimated profit." },
+        "customerName": { "type": "string", "description": "Customer name (empty for walk-in cash sale)." },
+        "items": { "type": "array", "description": "Bounded list of sold line item maps." },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Server timestamp when recorded." }
+      },
+      "required": ["userId", "total", "paid", "itemCount", "profit", "customerName", "items", "createdAt"]
+    },
+    "Purchase": {
+      "title": "Purchase",
+      "description": "Stock restock purchase record.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "description": "Owner Firebase Auth UID." },
+        "productId": { "type": "string", "description": "Referenced product document ID." },
+        "productName": { "type": "string", "description": "Product name snapshot." },
+        "quantity": { "type": "integer", "description": "Purchased quantity." },
+        "unitCost": { "type": "number", "description": "Purchase price per unit." },
+        "totalCost": { "type": "number", "description": "Total purchase cost." },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Server timestamp when recorded." }
+      },
+      "required": ["userId", "productId", "productName", "quantity", "unitCost", "totalCost", "createdAt"]
+    },
+    "Expense": {
+      "title": "Expense",
+      "description": "Shop operating expense entry.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "description": "Owner Firebase Auth UID." },
+        "title": { "type": "string", "description": "Expense description." },
+        "amount": { "type": "number", "description": "Expense amount." },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Server timestamp when recorded." }
+      },
+      "required": ["userId", "title", "amount", "createdAt"]
+    },
+    "CustomerDue": {
+      "title": "CustomerDue",
+      "description": "Customer credit/due ledger balance.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "description": "Owner Firebase Auth UID." },
+        "customerName": { "type": "string", "description": "Customer full name." },
+        "phone": { "type": "string", "description": "Optional customer phone number." },
+        "amount": { "type": "number", "description": "Outstanding due balance." },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Server timestamp when created." },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "Server timestamp when last updated." }
+      },
+      "required": ["userId", "customerName", "phone", "amount", "createdAt", "updatedAt"]
+    },
+    "DueCollection": {
+      "title": "DueCollection",
+      "description": "Cash collected against a customer's due balance.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "description": "Owner Firebase Auth UID." },
+        "customerName": { "type": "string", "description": "Customer name." },
+        "amount": { "type": "number", "description": "Collected amount." },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Server timestamp when collected." }
+      },
+      "required": ["userId", "customerName", "amount", "createdAt"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/ShopProfile" },
+      "description": "User's shop profile document."
+    },
+    "/users/{userId}/products/{productId}": {
+      "schema": { "$ref": "#/entities/Product" },
+      "description": "User's shop products."
+    },
+    "/users/{userId}/sales/{saleId}": {
+      "schema": { "$ref": "#/entities/Sale" },
+      "description": "User's shop sales."
+    },
+    "/users/{userId}/purchases/{purchaseId}": {
+      "schema": { "$ref": "#/entities/Purchase" },
+      "description": "User's shop purchases."
+    },
+    "/users/{userId}/expenses/{expenseId}": {
+      "schema": { "$ref": "#/entities/Expense" },
+      "description": "User's shop expenses."
+    },
+    "/users/{userId}/dues/{dueId}": {
+      "schema": { "$ref": "#/entities/CustomerDue" },
+      "description": "User's customer due ledger."
+    },
+    "/users/{userId}/dueCollections/{collectionId}": {
+      "schema": { "$ref": "#/entities/DueCollection" },
+      "description": "User's collected due payments."
+    }
+  }
+}
